@@ -1,0 +1,55 @@
+name: Backup dashboards before update
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'dashboard.html'
+      - 'dashboard_official.html'
+      - 'dashboard_rebuilt.html'
+      - 'index.html'
+      - 'operations/*.html'
+      - 'reports/operations/*.html'
+      - 'projects/wechat-qingzi/reports/monthly/*.html'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backup-dashboards
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Save pre-change copies of dashboards
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAMP=$(TZ=Asia/Shanghai date +%Y%m%d-%H%M)
+          BASE="HEAD^"
+          CHANGED=$(git diff --name-only "$BASE" HEAD -- \
+            'dashboard*.html' 'index.html' 'operations/*.html' 'reports/operations/*.html' 'projects/wechat-qingzi/reports/monthly/*.html' || true)
+          if [ -z "$CHANGED" ]; then echo "no changed dashboards"; exit 0; fi
+          mkdir -p "backups/dashboards/$STAMP"
+          COUNT=0
+          for f in $CHANGED; do
+            if git cat-file -e "$BASE:$f" 2>/dev/null; then
+              out="backups/dashboards/$STAMP/$(echo "$f" | tr '/' '__')"
+              git show "$BASE:$f" > "$out"
+              echo "backed up $f -> $out"
+              COUNT=$((COUNT+1))
+            fi
+          done
+          if [ "$COUNT" -eq 0 ]; then rmdir "backups/dashboards/$STAMP"; echo "no previous version to back up"; exit 0; fi
+          git add "backups/dashboards/$STAMP"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "backup(dashboards): pre-change snapshot $STAMP"
+          git push
