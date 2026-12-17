@@ -1,0 +1,182 @@
+{
+  "schema": "wechat-qingzi.ledger.v1",
+  "project": "轻资运营牛马路",
+  "synced_at": "2026-12-17T12:00:00+08:00",
+  "source_of_truth": "本地 ops 工作区 运营台账.csv（本文件为脱敏快照，不含 media_id / 凭据）",
+  "notes": [
+    "stage: published=已发 / draft=草稿箱待发 / pending=待处置 / topic=选题储备；type=legacy_draft 为 11 月旧稿待定",
+    "数据缺口统一为 null（或「待确认」），不填 0、不推算；读数来自后台截图或老王报数，统计时间另记",
+    "新周期（EP03 起）与旧号基线分开统计，不混算；旧号基线见 baseline-history.json"
+  ],
+  "entries": [
+    {
+      "id": "EP08",
+      "type": "article",
+      "title": "代际分居、旅居购房被点名：60㎡老房改适老，8年才回本",
+      "stage": "published",
+      "planned_date": "2026-12-17",
+      "published_at": "2026-12-17 07:28",
+      "reads_2h": 20,
+      "reads_24h": null,
+      "conclusion": "首段未起量；待 24h 定性；不要删文",
+      "next_step": "T1 取 24h 数据并定性（Q1）",
+      "reads_2h_note": "09:15 快照（发布后约 1h47m）"
+    },
+    {
+      "id": "EP05",
+      "type": "article",
+      "title": "8100亿收地，135亿收房：差60倍，收来的房算不过账",
+      "stage": "draft",
+      "planned_date": "2026-12-18（建议 待Q2）",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "等 Q2；开头保留 2.06% 假设算例交代；T2 待老王后台手动发表",
+      "open_questions": [
+        "Q2：EP05 与 EP03 均占 12-18"
+      ]
+    },
+    {
+      "id": "EP06",
+      "type": "article",
+      "title": "城投摘帽只剩半年：一栋楼回报1.85%，利息3.5%，怎么活",
+      "stage": "draft",
+      "planned_date": "2026-12-19（建议 待Q2）",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "等 Q2；开头保留 1.85%/3.5% 假设算例交代；T3 发布",
+      "open_questions": [
+        "Q2：EP06 与 EP04 均占 12-19"
+      ]
+    },
+    {
+      "id": "EP07",
+      "type": "article",
+      "title": "城市更新不卖地了：1320万改造费，财政只补一半，谁出",
+      "stage": "draft",
+      "planned_date": "2026-12-20（建议 待Q2）",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "等 Q2；T4 发布",
+      "open_questions": [
+        "Q2"
+      ]
+    },
+    {
+      "id": "EP03",
+      "type": "article",
+      "title": "6月103倍抢不到，11月1倍没人要：写字楼把REIT拖破发",
+      "stage": "draft",
+      "planned_date": "2026-12-18（占位 待Q2）",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "发布前复核标题前12字；封面文件名仍为旧名 01_封面_网下只肯给1倍.jpg；T5",
+      "open_questions": [
+        "Q2：EP03 与 EP05 冲突"
+      ]
+    },
+    {
+      "id": "EP04",
+      "type": "article",
+      "title": "新房跌13.7%，二手房涨11.4%：每卖2套房，约1套是二手",
+      "stage": "draft",
+      "planned_date": "2026-12-19（占位 待Q2）",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "等 Q2；勿再改文稿（去AI味改写已否决并还原：43段/2166字/红字13）；T5",
+      "open_questions": [
+        "Q2：EP04 与 EP06 冲突"
+      ]
+    },
+    {
+      "id": "EP02",
+      "type": "article",
+      "title": "50城租金跌7.5%，自如砍掉30万间：二房东的账算到头了",
+      "stage": "pending",
+      "planned_date": null,
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "旧版式+无配图；Q4：按 EP03 母版重做或废弃",
+      "open_questions": [
+        "Q4"
+      ]
+    },
+    {
+      "id": "旧稿A",
+      "type": "legacy_draft",
+      "title": "「保租房避坑」之工期压到60天：省40万，返工24万还拖45天",
+      "stage": "draft",
+      "planned_date": null,
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "作者为空、摘要=标题；Q3：删除/补作者重发/保留",
+      "open_questions": [
+        "Q3"
+      ]
+    },
+    {
+      "id": "旧稿B",
+      "type": "legacy_draft",
+      "title": "「保租房避坑」之2.6亿投1000套，8年回报不到2个点",
+      "stage": "draft",
+      "planned_date": null,
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "作者为空、摘要=标题；Q3：删除/补作者重发/保留",
+      "open_questions": [
+        "Q3"
+      ]
+    },
+    {
+      "id": "EP09",
+      "type": "article",
+      "title": "外资只出1成钱，险资出9成：上海四笔买楼做公寓的账",
+      "stage": "draft",
+      "planned_date": "2026-12-22（建议 12:00-13:00 R5）",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "老王预览后后台手动发表；发后30分钟内转发+留言自评（R5）"
+    },
+    {
+      "id": "选题B",
+      "type": "topic",
+      "title": "法拍房11月挂拍11.56万件，成交率19.73%（暂名）",
+      "stage": "topic",
+      "planned_date": "2026-12-23",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "T10 写稿"
+    },
+    {
+      "id": "选题C",
+      "type": "topic",
+      "title": "选题C（标题与角度见交接文档 §3.2）",
+      "stage": "topic",
+      "planned_date": "2026-12-24（暂定）",
+      "published_at": null,
+      "reads_2h": null,
+      "reads_24h": null,
+      "conclusion": null,
+      "next_step": "T11 之后排期"
+    }
+  ]
+}

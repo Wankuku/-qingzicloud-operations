@@ -1,0 +1,227 @@
+{
+  "schema": "wechat-qingzi.baseline.v1",
+  "note": "旧号历史基线（只读，不参与新周期统计；不可直接当作新号 KPI）",
+  "snapshot_date": "2026-10-15",
+  "article_count": 118,
+  "total_reads": 17669,
+  "kpi": {
+    "week": {
+      "count": 5,
+      "total_reads": 59,
+      "avg_reads": 11.8,
+      "max_reads": 31
+    },
+    "month": {
+      "count": 16,
+      "total_reads": 445,
+      "avg_reads": 27.8,
+      "max_reads": 197
+    },
+    "year": {
+      "count": 96,
+      "total_reads": 17507,
+      "avg_reads": 182.4,
+      "max_reads": 1457
+    },
+    "history": {
+      "count": 118,
+      "total_reads": 17669,
+      "avg_reads": 149.7,
+      "max_reads": 1457
+    }
+  },
+  "monthly_2026": [
+    {
+      "month": "2026-01",
+      "count": 1,
+      "reads": 7,
+      "avg": 7
+    },
+    {
+      "month": "2026-02",
+      "count": 4,
+      "reads": 33,
+      "avg": 8.2
+    },
+    {
+      "month": "2026-04",
+      "count": 9,
+      "reads": 60,
+      "avg": 6.7
+    },
+    {
+      "month": "2026-05",
+      "count": 24,
+      "reads": 11335,
+      "avg": 472.3
+    },
+    {
+      "month": "2026-06",
+      "count": 23,
+      "reads": 804,
+      "avg": 35
+    },
+    {
+      "month": "2026-07",
+      "count": 19,
+      "reads": 520,
+      "avg": 27.4
+    },
+    {
+      "month": "2026-08",
+      "count": 3,
+      "reads": 63,
+      "avg": 21
+    },
+    {
+      "month": "2026-09",
+      "count": 6,
+      "reads": 637,
+      "avg": 106.2
+    },
+    {
+      "month": "2026-10",
+      "count": 7,
+      "reads": 4048,
+      "avg": 578.3
+    }
+  ],
+  "sources": [
+    {
+      "name": "公众号主页",
+      "value": 370
+    },
+    {
+      "name": "其他",
+      "value": 185
+    },
+    {
+      "name": "搜一搜",
+      "value": 191
+    },
+    {
+      "name": "公众号消息",
+      "value": 1383
+    },
+    {
+      "name": "聊天会话",
+      "value": 1247
+    },
+    {
+      "name": "推荐",
+      "value": 13363
+    },
+    {
+      "name": "朋友圈",
+      "value": 733
+    }
+  ],
+  "topics_2026": [
+    {
+      "topic": "其他",
+      "articles": 19,
+      "reads": 2220,
+      "avg_reads": 116.8
+    },
+    {
+      "topic": "保租房",
+      "articles": 8,
+      "reads": 3047,
+      "avg_reads": 380.9
+    },
+    {
+      "topic": "城投转型",
+      "articles": 49,
+      "reads": 5781,
+      "avg_reads": 118
+    },
+    {
+      "topic": "城市更新",
+      "articles": 5,
+      "reads": 1694,
+      "avg_reads": 338.8
+    },
+    {
+      "topic": "产业园运营",
+      "articles": 9,
+      "reads": 1942,
+      "avg_reads": 215.8
+    },
+    {
+      "topic": "REITs与新资产",
+      "articles": 2,
+      "reads": 16,
+      "avg_reads": 8
+    },
+    {
+      "topic": "委托运营",
+      "articles": 4,
+      "reads": 2807,
+      "avg_reads": 701.8
+    }
+  ],
+  "top10": [
+    {
+      "date": "2026-05-28",
+      "title": "城市更新算账：2.3亿改造成本，最后算出的数字让领导沉默了",
+      "reads": 1457,
+      "topic": "城市更新"
+    },
+    {
+      "date": "2026-10-03",
+      "title": "「保租房」光靠租金活不下去，但增值服务也不是万能药",
+      "reads": 1385,
+      "topic": "保租房"
+    },
+    {
+      "date": "2026-05-20",
+      "title": "委托运营3年后，租户续约率从40%提到78%：我做对了什么？",
+      "reads": 1359,
+      "topic": "委托运营"
+    },
+    {
+      "date": "2026-05-15",
+      "title": "委托运营合同怎么签：三个条款不写进去，后面全是坑",
+      "reads": 1325,
+      "topic": "委托运营"
+    },
+    {
+      "date": "2026-05-31",
+      "title": "保障房运营的三个生死线：空置率、租金差、运营成本",
+      "reads": 1154,
+      "topic": "其他"
+    },
+    {
+      "date": "2026-05-25",
+      "title": "非标没人接、发债没人要、信用还在降——但有些城投照样能借到钱",
+      "reads": 1153,
+      "topic": "城投转型"
+    },
+    {
+      "date": "2026-10-13",
+      "title": "央妈下发的“银发〔2026〕171号”：「长租房」租赁企业终于不再是隐形人",
+      "reads": 1127,
+      "topic": "保租房"
+    },
+    {
+      "date": "2026-05-17",
+      "title": "某城投园区从\"烂尾\"到\"满租\"，三年复盘",
+      "reads": 1090,
+      "topic": "城投转型"
+    },
+    {
+      "date": "2026-05-27",
+      "title": "7000家城投消失后，剩下的城投在选：退平台/转型/合并，哪条路走得通？",
+      "reads": 1042,
+      "topic": "城投转型"
+    },
+    {
+      "date": "2026-05-23",
+      "title": "光储充赛道：我见过最狠的算账，有城投3个月回本，也有城投砸进去就再没出来",
+      "reads": 1031,
+      "topic": "城投转型"
+    }
+  ],
+  "full_article_list": "reports/operations/dashboard.html（内嵌 DATA.articles，118 篇）",
+  "raw_data": "data/dashboard_data_full.json"
+}

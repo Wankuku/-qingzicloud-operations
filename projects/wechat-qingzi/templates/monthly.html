@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2328;--muted:#667085;--line:#e5e7eb;--accent:#8b0000;--accent2:#c0392b;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 18px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:24px;margin:0 0 6px} .meta{color:var(--muted);font-size:12px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px;margin-right:6px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .n{font-size:24px;font-weight:800}.kpi .l{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px;padding-left:8px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}
+th{color:var(--muted);font-weight:600;background:#fafafa}.null{color:#98a2b3}
+.note{font-size:12px;color:var(--muted)}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>{{TITLE}}</h1>
+      <div class="meta"><span class="badge">新周期</span><span class="badge">旧号基线单列</span>数据截至 {{DATA_AS_OF}} ｜ 生成时间 {{GENERATED_AT}}</div>
+    </div>
+    <div class="note">口径：新周期 EP03 起；缺数写「待确认」，不推算。</div>
+  </header>
+  <section class="kpis">{{KPI_CARDS}}</section>
+  <section class="card"><h2>月度 / 选题效率</h2><table><thead><tr><th>话题</th><th>篇数</th><th>阅读</th><th>篇均</th></tr></thead><tbody>{{TOPIC_ROWS}}</tbody></table></section>
+  <section class="card"><h2>文章明细</h2><table><thead><tr><th>EP</th><th>标题</th><th>发布</th><th>2h 阅读</th><th>24h 阅读</th><th>复盘结论</th></tr></thead><tbody>{{ARTICLE_ROWS}}</tbody></table></section>
+  <section class="card"><h2>验证三栏 / 下月假设</h2><p>{{HYPOTHESES}}</p></section>
+  <p class="note">来源：公众号后台截图 / 老王报数（API 受限）。本页只含可公开数据，不含凭据与原始截图。</p>
+</div>
+</body>
+</html>
