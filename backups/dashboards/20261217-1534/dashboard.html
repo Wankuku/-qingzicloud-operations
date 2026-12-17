@@ -1,0 +1,2376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>轻资运营牛马路 · 运营战报（2026年度版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    body { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); min-height: 100vh; }
+    .tab-btn { padding: 12px 24px; border: 2px solid transparent; border-radius: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; background: white; color: #475569; }
+    .tab-btn:hover { border-color: #6366F1; color: #6366F1; background: #EEF2FF; }
+    .tab-btn.active { background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); color: white; border-color: #4F46E5; box-shadow: 0 4px 16px rgba(79,70,229,0.35); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body class="p-4 lg:p-8">
+  <div class="max-w-7xl mx-auto">
+
+    <!-- HEADER -->
+    <div class="bg-white rounded-3xl shadow-xl p-6 mb-6">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h1 class="text-3xl font-black bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            📊 轻资运营牛马路 · 运营战报
+          </h1>
+          <p class="text-slate-500 mt-1 text-sm">2026年度报告 · 截止 2026-11-16</p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-400">统计基准</div>
+          <div class="text-lg font-black text-emerald-600">2026年1月起 · 自然年度</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="bg-white rounded-2xl shadow-md p-3 mb-6">
+      <div class="flex flex-wrap gap-2">
+        <button class="tab-btn active" onclick="showTab('overview',this)">📈 战报总览</button>
+        <button class="tab-btn" onclick="showTab('monthly',this)">📅 本月战报</button>
+        <button class="tab-btn" onclick="showTab('history',this)">🏆 历史全榜</button>
+        <button class="tab-btn" onclick="showTab('traffic',this)">📡 流量来源</button>
+        <button class="tab-btn" onclick="showTab('topic',this)">🗺️ 话题地图</button>
+      </div>
+    </div>
+
+
+<!-- TAB 1: 战报总览 -->
+<div id="tab-overview" class="tab-content active">
+
+  <!-- KPI四维小框 -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="bg-gradient-to-br from-indigo-50 to-indigo-100 border-2 border-indigo-200 rounded-2xl p-5">
+      <div class="text-xs text-indigo-600 font-bold mb-2">本週 (11.10-11.16)</div>
+      <div class="text-3xl font-black text-indigo-700">5<span class="text-base text-indigo-500 ml-1">篇</span></div>
+      <div class="mt-2 text-sm text-slate-600">总阅读 <span class="font-bold text-indigo-700">1,354</span> · 篇均 <span class="font-bold">270.8</span></div>
+    </div>
+    <div class="bg-gradient-to-br from-blue-50 to-blue-100 border-2 border-blue-200 rounded-2xl p-5">
+      <div class="text-xs text-blue-600 font-bold mb-2">本月 (11月)</div>
+      <div class="text-3xl font-black text-blue-700">10<span class="text-base text-blue-500 ml-1">篇</span></div>
+      <div class="mt-2 text-sm text-slate-600">总阅读 <span class="font-bold text-blue-700">4,800</span> · 篇均 <span class="font-bold">480.0</span></div>
+    </div>
+    <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 border-2 border-emerald-200 rounded-2xl p-5">
+      <div class="text-xs text-emerald-600 font-bold mb-2">本年度 (2026)</div>
+      <div class="text-3xl font-black text-emerald-700">114<span class="text-base text-emerald-500 ml-1">篇</span></div>
+      <div class="mt-2 text-sm text-slate-600">总阅读 <span class="font-bold text-emerald-700">32,929</span> · 篇均 <span class="font-bold">288.9</span></div>
+    </div>
+    <div class="bg-gradient-to-br from-slate-50 to-slate-100 border-2 border-slate-200 rounded-2xl p-5">
+      <div class="text-xs text-slate-600 font-bold mb-2">全部历史</div>
+      <div class="text-3xl font-black text-slate-700">133<span class="text-base text-slate-500 ml-1">篇</span></div>
+      <div class="mt-2 text-sm text-slate-600">总阅读 <span class="font-bold text-slate-700">33,085</span> · 篇均 <span class="font-bold">248.8</span></div>
+    </div>
+  </div>  <!-- 月度阅读趋势图 -->
+  <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+    <h3 class="text-lg font-black text-slate-800 mb-4">📈 2026年月度阅读趋势</h3>
+    <canvas id="chartMonthlyTrend" height="80"></canvas>
+  </div>
+
+  <!-- 关键诊断 -->
+  <div class="bg-gradient-to-r from-red-50 to-orange-50 border-l-4 border-red-500 rounded-r-2xl p-5 mb-6">
+    <h3 class="text-lg font-black text-red-700 mb-2">🚨 关键诊断</h3>
+    <ul class="space-y-1.5 text-sm text-slate-700">
+      <li>• 5月峰值：月阅读 11,335（篇均472），推荐流量爆发</li>
+      <li>• 6-7月低谷：月阅读 804 / 520（篇均35 / 27），平台限流触发</li>
+      <li>• 10月反转：月阅读 14,670（篇均978），TOP3占 71.9%</li>
+      <li>• 11月延续：10篇4,800阅读（篇均480），TOP3占 59.6%，靠老旧小区自主更新、办公楼改造两条政策线拉动</li>
+      <li>• 历史数据参考：2025年共19篇仅156阅读，2026年才是真正运营元年</li>
+    </ul>
+  </div>
+
+  <!-- TOP5本月爆款 -->
+  <div class="bg-white rounded-2xl shadow-md p-6">
+    <h3 class="text-lg font-black text-slate-800 mb-4">🔥 11月TOP5（按阅读量）</h3>
+    <div class="space-y-2">
+
+        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+          <span class="bg-indigo-600 text-white text-xs font-black rounded-full w-7 h-7 flex items-center justify-center">1</span>
+          <div class="flex-1">
+            <div class="font-bold text-slate-800 text-sm">长沙这栋办公楼，850万拍卖没人要，改成公寓后算完账我劝你先别急</div>
+            <div class="text-xs text-slate-500 mt-0.5">2026-11-09 · <span style="color:#f59e0b" class="font-bold">● 城市更新</span></div>
+          </div>
+          <span class="text-lg font-black text-indigo-600">1304</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+          <span class="bg-indigo-600 text-white text-xs font-black rounded-full w-7 h-7 flex items-center justify-center">2</span>
+          <div class="flex-1">
+            <div class="font-bold text-slate-800 text-sm">湖南出了老旧小区自主更新新规。我劝别急着上：这项目90%会卡在业主掏不掏钱</div>
+            <div class="text-xs text-slate-500 mt-0.5">2026-11-01 · <span style="color:#f59e0b" class="font-bold">● 城市更新</span></div>
+          </div>
+          <span class="text-lg font-black text-indigo-600">1081</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+          <span class="bg-indigo-600 text-white text-xs font-black rounded-full w-7 h-7 flex items-center justify-center">3</span>
+          <div class="flex-1">
+            <div class="font-bold text-slate-800 text-sm">机构间REITs新规：90%必须分钱、杠杆不超50%，城投想走却走不动</div>
+            <div class="text-xs text-slate-500 mt-0.5">2026-11-16 · <span style="color:#8b5cf6" class="font-bold">● REITs与新资产</span></div>
+          </div>
+          <span class="text-lg font-black text-indigo-600">478</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+          <span class="bg-indigo-600 text-white text-xs font-black rounded-full w-7 h-7 flex items-center justify-center">4</span>
+          <div class="flex-1">
+            <div class="font-bold text-slate-800 text-sm">「华住安住」首单酒店型REITs  VS 保租房REITs，分派率差额高达2.41%</div>
+            <div class="text-xs text-slate-500 mt-0.5">2026-11-04 · <span style="color:#8b5cf6" class="font-bold">● REITs与新资产</span></div>
+          </div>
+          <span class="text-lg font-black text-indigo-600">444</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-lg">
+          <span class="bg-indigo-600 text-white text-xs font-black rounded-full w-7 h-7 flex items-center justify-center">5</span>
+          <div class="flex-1">
+            <div class="font-bold text-slate-800 text-sm">REITs四个门槛都过了，然后呢？真正卡住你的，是可供分配金额</div>
+            <div class="text-xs text-slate-500 mt-0.5">2026-11-02 · <span style="color:#8b5cf6" class="font-bold">● REITs与新资产</span></div>
+          </div>
+          <span class="text-lg font-black text-indigo-600">325</span>
+        </div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- TAB 2: 本月战报 -->
+<div id="tab-monthly" class="tab-content">
+
+
+  <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-xl font-black text-slate-800">📅 2026年11月（截至16日）</h3>
+      <span class="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">10篇 · 总阅读4,800</span>
+    </div>
+  </div>
+
+    <!-- 本月核心指标 -->
+    <div class="grid grid-cols-4 gap-3 mb-5">
+      <div class="bg-blue-50 rounded-xl p-3 text-center">
+        <div class="text-xs text-blue-600 font-bold">篇数</div>
+        <div class="text-2xl font-black text-blue-700">10</div>
+      </div>
+      <div class="bg-emerald-50 rounded-xl p-3 text-center">
+        <div class="text-xs text-emerald-600 font-bold">总阅读</div>
+        <div class="text-2xl font-black text-emerald-700">4,800</div>
+      </div>
+      <div class="bg-amber-50 rounded-xl p-3 text-center">
+        <div class="text-xs text-amber-600 font-bold">篇均</div>
+        <div class="text-2xl font-black text-amber-700">480.0</div>
+      </div>
+      <div class="bg-purple-50 rounded-xl p-3 text-center">
+        <div class="text-xs text-purple-600 font-bold">最高单篇</div>
+        <div class="text-2xl font-black text-purple-700">1304</div>
+      </div>
+    </div>
+
+    <!-- 本月文章列表 -->
+    <h4 class="font-bold text-slate-700 mb-2">📋 11月发布明细（从新到旧）</h4>
+    <div class="space-y-2">
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-16</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">机构间REITs新规：90%必须分钱、杠杆不超50%，城投想走却走不动</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#8b5cf6">● REITs与新资产</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:37%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">478</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-15</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">卖资产、卖存货是「原罪」：招商蛇口三季报净利跌75%、现金流涨904%的背后</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#8b5cf6">● REITs与新资产</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:17%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">225</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-14</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">绿城上半年代建新拓降32%：去年定的50亿，到底到手多少</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#3b82f6">● 产业园运营</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:7%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">85</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-13</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">长沙10·30细则：回款推到竣备后，资产方的账谁来补</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#f59e0b">● 城市更新</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:21%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">269</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-11</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">长沙这条新规，禁掉的不是土地，是“新增住宅”这四个字</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#f59e0b">● 城市更新</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:23%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">297</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-09</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">长沙这栋办公楼，850万拍卖没人要，改成公寓后算完账我劝你先别急</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#f59e0b">● 城市更新</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:100%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">1304</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-05</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">「成都租赁新规」10月15日施行：收租超3个月、押金超1个月，真正卡人的不是这两条</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#10b981">● 保租房</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:22%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">292</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-04</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">「华住安住」首单酒店型REITs  VS 保租房REITs，分派率差额高达2.41%</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#8b5cf6">● REITs与新资产</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:34%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">444</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-02</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">REITs四个门槛都过了，然后呢？真正卡住你的，是可供分配金额</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#8b5cf6">● REITs与新资产</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:25%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">325</div>
+      </div>
+      <div class="flex items-center gap-3 p-2.5 hover:bg-slate-50 rounded-lg">
+        <div class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-01</div>
+        <div class="flex-1 min-w-0">
+          <div class="text-sm text-slate-800 truncate">湖南出了老旧小区自主更新新规。我劝别急着上：这项目90%会卡在业主掏不掏钱</div>
+          <div class="flex items-center gap-2 mt-1">
+            <span class="text-xs font-bold" style="color:#f59e0b">● 城市更新</span>
+            <div class="flex-1 bg-slate-100 rounded-full h-1.5 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-blue-400 to-indigo-500" style="width:83%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="text-base font-black text-slate-700 w-12 text-right flex-shrink-0">1081</div>
+      </div>
+    </div>
+
+  <!-- 本月诊断 -->
+  <div class="bg-amber-50 border-l-4 border-amber-500 rounded-r-2xl p-5">
+    <h3 class="font-black text-amber-800 mb-2">💡 本月诊断</h3>
+    <p class="text-sm text-slate-700">11月截至16日已发10篇，总阅读4,800、篇均480，10月爆发后继续稳在高位。
+    流量结构已从“公众号消息依赖”转为推荐渠道主导。
+    但集中度偏高：TOP3篇占全月59.6%，后5篇合计不足三成——爆款能打，无效产出还是多。</p>
+  </div>
+
+</div>
+
+<!-- TAB 3: 历史全榜 -->
+<div id="tab-history" class="tab-content">
+
+
+  <!-- 截止目前本年度统计 -->
+  <div class="bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-2xl shadow-md p-5 mb-6">
+    <h3 class="text-lg font-black mb-2">📊 截止目前本年度统计（2026.01.01 ~ 2026-11-16）</h3>
+    <div class="grid grid-cols-4 gap-4">
+      <div><div class="text-xs opacity-90">累计发布</div><div class="text-2xl font-black">114篇</div></div>
+      <div><div class="text-xs opacity-90">累计阅读</div><div class="text-2xl font-black">32,929</div></div>
+      <div><div class="text-xs opacity-90">篇均阅读</div><div class="text-2xl font-black">288.9</div></div>
+      <div><div class="text-xs opacity-90">最高单篇</div><div class="text-2xl font-black">5218</div></div>
+    </div>
+  </div>
+  <!-- 两个TOP10 -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+    <!-- TOP10 全统计口径 -->
+    <div class="bg-white rounded-2xl shadow-md p-5">
+      <h3 class="font-black text-slate-800 mb-3 flex items-center gap-2">
+        <span class="bg-slate-700 text-white text-xs px-2 py-0.5 rounded">全口径</span>
+        🔥 全统计口径TOP10（全部历史）
+      </h3>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">🥇</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">REITs门槛变了：4%和80%是老黄历了，现在卡人的是10亿、3年、70%</div>
+            <div class="text-xs text-slate-500">2026-10-26 · <span style="color:#94a3b8" class="font-bold">● 其他</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">5218</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">🥈</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">央妈下发的“银发〔2026〕171号”：「长租房」租赁企业终于不再是隐形人</div>
+            <div class="text-xs text-slate-500">2026-10-13 · <span style="color:#10b981" class="font-bold">● 保租房</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">3652</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">🥉</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">「保租房」光靠租金活不下去，但增值服务也不是万能药</div>
+            <div class="text-xs text-slate-500">2026-10-03 · <span style="color:#10b981" class="font-bold">● 保租房</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1682</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">4️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">城市更新算账：2.3亿改造成本，最后算出的数字让领导沉默了</div>
+            <div class="text-xs text-slate-500">2026-05-28 · <span style="color:#f59e0b" class="font-bold">● 城市更新</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1457</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">5️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">委托运营3年后，租户续约率从40%提到78%：我做对了什么？</div>
+            <div class="text-xs text-slate-500">2026-05-20 · <span style="color:#ec4899" class="font-bold">● 委托运营</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1359</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">6️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">委托运营合同怎么签：三个条款不写进去，后面全是坑</div>
+            <div class="text-xs text-slate-500">2026-05-15 · <span style="color:#ec4899" class="font-bold">● 委托运营</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1325</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">7️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">长沙这栋办公楼，850万拍卖没人要，改成公寓后算完账我劝你先别急</div>
+            <div class="text-xs text-slate-500">2026-11-09 · <span style="color:#f59e0b" class="font-bold">● 城市更新</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1304</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">8️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">保障房运营的三个生死线：空置率、租金差、运营成本</div>
+            <div class="text-xs text-slate-500">2026-05-31 · <span style="color:#94a3b8" class="font-bold">● 其他</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1154</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">9️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">非标没人接、发债没人要、信用还在降——但有些城投照样能借到钱</div>
+            <div class="text-xs text-slate-500">2026-05-25 · <span style="color:#ef4444" class="font-bold">● 城投转型</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1153</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-slate-50 rounded">
+          <span class="w-6 text-center">🔟</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">某城投园区从"烂尾"到"满租"，三年复盘</div>
+            <div class="text-xs text-slate-500">2026-05-17 · <span style="color:#ef4444" class="font-bold">● 城投转型</span></div>
+          </div>
+          <span class="text-sm font-black text-indigo-600">1090</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP10 全年口径 -->
+    <div class="bg-white rounded-2xl shadow-md p-5">
+      <h3 class="font-black text-slate-800 mb-3 flex items-center gap-2">
+        <span class="bg-emerald-600 text-white text-xs px-2 py-0.5 rounded">2026</span>
+        🏆 全年口径TOP10（仅2026年）
+      </h3>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">🥇</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">REITs门槛变了：4%和80%是老黄历了，现在卡人的是10亿、3年、70%</div>
+            <div class="text-xs text-slate-500">2026-10-26 · <span style="color:#94a3b8" class="font-bold">● 其他</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">5218</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">🥈</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">央妈下发的“银发〔2026〕171号”：「长租房」租赁企业终于不再是隐形人</div>
+            <div class="text-xs text-slate-500">2026-10-13 · <span style="color:#10b981" class="font-bold">● 保租房</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">3652</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">🥉</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">「保租房」光靠租金活不下去，但增值服务也不是万能药</div>
+            <div class="text-xs text-slate-500">2026-10-03 · <span style="color:#10b981" class="font-bold">● 保租房</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1682</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">4️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">城市更新算账：2.3亿改造成本，最后算出的数字让领导沉默了</div>
+            <div class="text-xs text-slate-500">2026-05-28 · <span style="color:#f59e0b" class="font-bold">● 城市更新</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1457</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">5️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">委托运营3年后，租户续约率从40%提到78%：我做对了什么？</div>
+            <div class="text-xs text-slate-500">2026-05-20 · <span style="color:#ec4899" class="font-bold">● 委托运营</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1359</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">6️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">委托运营合同怎么签：三个条款不写进去，后面全是坑</div>
+            <div class="text-xs text-slate-500">2026-05-15 · <span style="color:#ec4899" class="font-bold">● 委托运营</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1325</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">7️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">长沙这栋办公楼，850万拍卖没人要，改成公寓后算完账我劝你先别急</div>
+            <div class="text-xs text-slate-500">2026-11-09 · <span style="color:#f59e0b" class="font-bold">● 城市更新</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1304</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">8️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">保障房运营的三个生死线：空置率、租金差、运营成本</div>
+            <div class="text-xs text-slate-500">2026-05-31 · <span style="color:#94a3b8" class="font-bold">● 其他</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1154</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">9️⃣</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">非标没人接、发债没人要、信用还在降——但有些城投照样能借到钱</div>
+            <div class="text-xs text-slate-500">2026-05-25 · <span style="color:#ef4444" class="font-bold">● 城投转型</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1153</span>
+        </div>
+        <div class="flex items-center gap-2 p-2 hover:bg-emerald-50 rounded">
+          <span class="w-6 text-center">🔟</span>
+          <div class="flex-1 min-w-0">
+            <div class="text-sm text-slate-800 truncate">某城投园区从"烂尾"到"满租"，三年复盘</div>
+            <div class="text-xs text-slate-500">2026-05-17 · <span style="color:#ef4444" class="font-bold">● 城投转型</span></div>
+          </div>
+          <span class="text-sm font-black text-emerald-600">1090</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 月度细分 -->
+  <div class="bg-white rounded-2xl shadow-md p-5 mb-6">
+    <h3 class="font-black text-slate-800 mb-3">📅 月度细分（2026年）</h3>
+    <div class="grid grid-cols-3 lg:grid-cols-7 gap-2">
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-01</div>
+        <div class="text-lg font-black text-slate-700">1</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">7</div>
+        <div class="text-xs text-slate-400">篇均7.0</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-02</div>
+        <div class="text-lg font-black text-slate-700">4</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">33</div>
+        <div class="text-xs text-slate-400">篇均8.2</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-04</div>
+        <div class="text-lg font-black text-slate-700">9</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">60</div>
+        <div class="text-xs text-slate-400">篇均6.7</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-05</div>
+        <div class="text-lg font-black text-slate-700">24</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">11,335</div>
+        <div class="text-xs text-slate-400">篇均472.3</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-06</div>
+        <div class="text-lg font-black text-slate-700">23</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">804</div>
+        <div class="text-xs text-slate-400">篇均35.0</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-07</div>
+        <div class="text-lg font-black text-slate-700">19</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">520</div>
+        <div class="text-xs text-slate-400">篇均27.4</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-08</div>
+        <div class="text-lg font-black text-slate-700">3</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">63</div>
+        <div class="text-xs text-slate-400">篇均21.0</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-09</div>
+        <div class="text-lg font-black text-slate-700">6</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">637</div>
+        <div class="text-xs text-slate-400">篇均106.2</div>
+      </div>
+      <div class="bg-gradient-to-b from-red-100 to-red-200 border-2 border-red-400 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-10</div>
+        <div class="text-lg font-black text-slate-700">15</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">14,670</div>
+        <div class="text-xs text-slate-400">篇均978.0</div>
+        <div class='text-xs text-red-600 font-bold mt-1'>峰值</div>
+      </div>
+      <div class="bg-slate-50 rounded-xl p-2 text-center">
+        <div class="text-xs text-slate-500 font-bold">2026-11</div>
+        <div class="text-lg font-black text-slate-700">10</div>
+        <div class="text-xs text-slate-500">篇</div>
+        <div class="mt-1 text-sm font-black text-indigo-600">4,800</div>
+        <div class="text-xs text-slate-400">篇均480.0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全部文章（从新到旧） -->
+  <div class="bg-white rounded-2xl shadow-md p-5">
+    <h3 class="font-black text-slate-800 mb-3">📜 全部历史文章（从新到旧，共114篇）</h3>
+    <div class="space-y-1 max-h-[600px] overflow-y-auto pr-2">
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-16</span>
+        <span class="text-xs font-bold" style="color:#8b5cf6">REITs与新资产</span>
+        <span class="flex-1 text-slate-800 truncate">机构间REITs新规：90%必须分钱、杠杆不超50%，城投想走却走不动</span>
+        <span class="font-bold text-slate-700 w-10 text-right">478</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-15</span>
+        <span class="text-xs font-bold" style="color:#8b5cf6">REITs与新资产</span>
+        <span class="flex-1 text-slate-800 truncate">卖资产、卖存货是「原罪」：招商蛇口三季报净利跌75%、现金流涨904%的背后</span>
+        <span class="font-bold text-slate-700 w-10 text-right">225</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-14</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">绿城上半年代建新拓降32%：去年定的50亿，到底到手多少</span>
+        <span class="font-bold text-slate-700 w-10 text-right">85</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-13</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">长沙10·30细则：回款推到竣备后，资产方的账谁来补</span>
+        <span class="font-bold text-slate-700 w-10 text-right">269</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-11</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">长沙这条新规，禁掉的不是土地，是“新增住宅”这四个字</span>
+        <span class="font-bold text-slate-700 w-10 text-right">297</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-09</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">长沙这栋办公楼，850万拍卖没人要，改成公寓后算完账我劝你先别急</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1304</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-05</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">「成都租赁新规」10月15日施行：收租超3个月、押金超1个月，真正卡人的不是这两条</span>
+        <span class="font-bold text-slate-700 w-10 text-right">292</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-04</span>
+        <span class="text-xs font-bold" style="color:#8b5cf6">REITs与新资产</span>
+        <span class="flex-1 text-slate-800 truncate">「华住安住」首单酒店型REITs  VS 保租房REITs，分派率差额高达2.41%</span>
+        <span class="font-bold text-slate-700 w-10 text-right">444</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-02</span>
+        <span class="text-xs font-bold" style="color:#8b5cf6">REITs与新资产</span>
+        <span class="flex-1 text-slate-800 truncate">REITs四个门槛都过了，然后呢？真正卡住你的，是可供分配金额</span>
+        <span class="font-bold text-slate-700 w-10 text-right">325</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-11-01</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">湖南出了老旧小区自主更新新规。我劝别急着上：这项目90%会卡在业主掏不掏钱</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1081</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-30</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">园区运营做得好，REITs反而报不了：「两个视角算账」差700万</span>
+        <span class="font-bold text-slate-700 w-10 text-right">87</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-28</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">「智算中心」上架率不足60%：容量空着，比空厂房更烧钱</span>
+        <span class="font-bold text-slate-700 w-10 text-right">789</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-26</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">REITs门槛变了：4%和80%是老黄历了，现在卡人的是10亿、3年、70%</span>
+        <span class="font-bold text-slate-700 w-10 text-right">5218</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-24</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">湖南新政「一间房」~升级版保租房</span>
+        <span class="font-bold text-slate-700 w-10 text-right">62</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-22</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">运营期怎么做，才能让项目达到REITs的要求？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">364</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-19</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">「保租房」增值服务费收多少合适？我算了三种方案</span>
+        <span class="font-bold text-slate-700 w-10 text-right">99</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-17</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">银发【2026】171号文落地期间，长租企业该怎么调整</span>
+        <span class="font-bold text-slate-700 w-10 text-right">216</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-15</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">【长租行业】租金贷死了八年，这次能被「银发」171号文救活吗？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">767</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-13</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">央妈下发的“银发〔2026〕171号”：「长租房」租赁企业终于不再是隐形人</span>
+        <span class="font-bold text-slate-700 w-10 text-right">3652</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-11</span>
+        <span class="text-xs font-bold" style="color:#ec4899">委托运营</span>
+        <span class="flex-1 text-slate-800 truncate">「大代建」的账本，能算得过来吗？我拿长沙五一路上的一栋老破小算了三天</span>
+        <span class="font-bold text-slate-700 w-10 text-right">87</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-09</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">上海商办、公寓土地费用续期：补缴7折地价，算完账我劝你别急着签</span>
+        <span class="font-bold text-slate-700 w-10 text-right">672</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-07</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">无锡某园区300亩工业用地，压了8年，终于等来政策，我为什么劝他赶紧「出货」？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">544</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-05</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">「保租房REITs申报指南」—我见过90%的项目死在第一关</span>
+        <span class="font-bold text-slate-700 w-10 text-right">411</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-03</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">「保租房」光靠租金活不下去，但增值服务也不是万能药</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1682</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-10-01</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">聪明的城投，已经在用补助资金做杠杆，撬动代建方对赌承诺</span>
+        <span class="font-bold text-slate-700 w-10 text-right">20</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-09-30</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投总部和城投资产部想要的东西根本不是一回事，代建方进来也不知道该听谁的</span>
+        <span class="font-bold text-slate-700 w-10 text-right">10</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-09-29</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">📢 公众号更名公告</span>
+        <span class="font-bold text-slate-700 w-10 text-right">6</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-09-28</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投以为自己是在求人，其实代建方也在求城投</span>
+        <span class="font-bold text-slate-700 w-10 text-right">129</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-09-26</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投最缺的不是钱，是一个能帮它把资产REITs化的“代建方”</span>
+        <span class="font-bold text-slate-700 w-10 text-right">161</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-09-24</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">房地产止跌回稳，对城投手里的存量资产意味着什么——我判断分水岭已经出现</span>
+        <span class="font-bold text-slate-700 w-10 text-right">137</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-09-22</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">城市更新，社会资本只占12%——我判断这12%里，谁才是真正的主力</span>
+        <span class="font-bold text-slate-700 w-10 text-right">194</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-08-14</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">老厂房改算力，真有那么赚钱？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">33</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-08-04</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">Costco/山姆代购仓：园区的另类招商</span>
+        <span class="font-bold text-slate-700 w-10 text-right">19</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-08-02</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">厦门"5年5折租房"出台一个月——我越看越觉得：这事不是补贴，是城市的"人才金融工具"</span>
+        <span class="font-bold text-slate-700 w-10 text-right">11</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-31</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">接手一个空置率67%的产业园，他前30天做的5个错决策</span>
+        <span class="font-bold text-slate-700 w-10 text-right">36</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-29</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">那个闲置校舍，城投想盘，教育局不放手，财政局不出钱</span>
+        <span class="font-bold text-slate-700 w-10 text-right">33</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-27</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">2026城投年中报数据复盘：繁荣的B面</span>
+        <span class="font-bold text-slate-700 w-10 text-right">6</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-23</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">47亿砸进一个片区更新项目，出租率只有41%，这账怎么算？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">31</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-22</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">拆了卖地，还是改了运营？城中村改造新逻辑</span>
+        <span class="font-bold text-slate-700 w-10 text-right">3</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-21</span>
+        <span class="text-xs font-bold" style="color:#8b5cf6">REITs与新资产</span>
+        <span class="flex-1 text-slate-800 truncate">浙江工业光伏强制覆盖：10GW大饼背后，三笔账没算清楚</span>
+        <span class="font-bold text-slate-700 w-10 text-right">3</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-18</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">900万拍综艺收益8600元：国企资产为什么总在“打水漂”</span>
+        <span class="font-bold text-slate-700 w-10 text-right">20</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-17</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">产业园以房养园：算完账发现这事还是要靠补贴</span>
+        <span class="font-bold text-slate-700 w-10 text-right">2</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-16</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">AMC接盘城投旧改：停摆三年的项目，AMC是怎么算账的</span>
+        <span class="font-bold text-slate-700 w-10 text-right">18</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-15</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">产业园招商为什么总完不成：不是条件差，是没有招商体系</span>
+        <span class="font-bold text-slate-700 w-10 text-right">23</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-14</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投债·展期不是躺平，是战术性收缩</span>
+        <span class="font-bold text-slate-700 w-10 text-right">3</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-13</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">约定10%年化，审计署还是翻出了隐性债务：城投做LP的真实风险点</span>
+        <span class="font-bold text-slate-700 w-10 text-right">34</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-11</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">酒店都能发REITs了：养老院、商场、租赁住房，新赛道怎么算账</span>
+        <span class="font-bold text-slate-700 w-10 text-right">9</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-10</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投到底能不能当LP？我见过最诚实的算账</span>
+        <span class="font-bold text-slate-700 w-10 text-right">22</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-08</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投选运营商的尽调清单：怎么识破PPT里的水分</span>
+        <span class="font-bold text-slate-700 w-10 text-right">21</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-07</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投做轻资产运营，我见过最冤的一次合规整改</span>
+        <span class="font-bold text-slate-700 w-10 text-right">19</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-03</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">买了深圳共有产权房，5年后想卖发现卖不掉：封闭流转动了谁的奶酪</span>
+        <span class="font-bold text-slate-700 w-10 text-right">197</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-02</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">商改住动了真格，这次比以往任何一次都具体</span>
+        <span class="font-bold text-slate-700 w-10 text-right">17</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-07-01</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">[湘]城投收商品房作保障房，这次真要下场了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">23</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-30</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">电竞酒店：城投公寓的00后新生意</span>
+        <span class="font-bold text-slate-700 w-10 text-right">26</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-29</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">酒店都能发REITs了：养老院、商场、租赁住房，新赛道怎么算账</span>
+        <span class="font-bold text-slate-700 w-10 text-right">23</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-22</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">卖园区：5000万卖出去了，1.2亿的血亏是怎么漏掉的？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">25</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-21</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">写字楼空置率29%、保租房缺口还差200万套——有些城投，已经在闷声捡漏了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">45</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-20</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">35万亿十五五规划落地：城投手里有哪些还没被讨论的机会？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">13</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-19</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投做能源托管，本质上是一场圈地运动——圈的是用电用户</span>
+        <span class="font-bold text-slate-700 w-10 text-right">16</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-18</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">商办批量改公寓：一场豪赌，正在拉开差距</span>
+        <span class="font-bold text-slate-700 w-10 text-right">31</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-16</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">经营性债务来袭：那120亿的债转股是怎么谈下来的</span>
+        <span class="font-bold text-slate-700 w-10 text-right">16</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-15</span>
+        <span class="text-xs font-bold" style="color:#ec4899">委托运营</span>
+        <span class="flex-1 text-slate-800 truncate">“代建、代运营”的尽头，是自己下场做生意</span>
+        <span class="font-bold text-slate-700 w-10 text-right">36</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-14</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">园区的“流量”金矿，城投只挖了1%</span>
+        <span class="font-bold text-slate-700 w-10 text-right">36</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-13</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">「六张网」7万亿砸下来，城投能接住哪一张？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">23</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-12</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投资产盘活：五个坑，踩了三个就翻不了身</span>
+        <span class="font-bold text-slate-700 w-10 text-right">32</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-11</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">13号文落地一个月，城投的三笔账怎么算？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">27</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-10</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">产业园运营：三种模式，有的城投算完账就放弃了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">66</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-09</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">京东廊坊仓续约崩了：烂尾到满租的800天，3个关键决策改变一切</span>
+        <span class="font-bold text-slate-700 w-10 text-right">60</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-08</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">EOD 真实案例：某长三角地市 14 亿生态项目，3 年回本怎么算的</span>
+        <span class="font-bold text-slate-700 w-10 text-right">33</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-07</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">13号文落地一个月：城投被剥马甲后，还有几条活路</span>
+        <span class="font-bold text-slate-700 w-10 text-right">74</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-06</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">"35%"上缴大棒：国企利润上交新规后，城投还剩多少肉？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">20</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-05</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">停车场运营：我见过最狠的算账，有城投月收38万还亏60万</span>
+        <span class="font-bold text-slate-700 w-10 text-right">81</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-04</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">帮城投做REITs预审材料，我总结了5个被拒原因，第3个最不应该</span>
+        <span class="font-bold text-slate-700 w-10 text-right">28</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-03</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">两业融合三年：城投的钱投进去了，效果怎么样？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">23</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-02</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">工业上楼：城投跟不跟？算完这笔账，答案清楚了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">40</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-06-01</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">招商率卡在60%，问题不在招商——城投园区最常见的那个第一个错</span>
+        <span class="font-bold text-slate-700 w-10 text-right">30</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-31</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">保障房运营的三个生死线：空置率、租金差、运营成本</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1154</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-30</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">“算力”这趟车，城投上了到底是乘客还是燃料</span>
+        <span class="font-bold text-slate-700 w-10 text-right">59</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-28</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">城市更新算账：2.3亿改造成本，最后算出的数字让领导沉默了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1457</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-27</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">7000家城投消失后，剩下的城投在选：退平台/转型/合并，哪条路走得通？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1042</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-25</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">非标没人接、发债没人要、信用还在降——但有些城投照样能借到钱</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1153</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-24</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">144亿收入，4.5%利润率：城投年报最薄利的一幕</span>
+        <span class="font-bold text-slate-700 w-10 text-right">10</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-23</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">光储充赛道：我见过最狠的算账，有城投3个月回本，也有城投砸进去就再没出来</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1031</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-22</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">曲江撤销管委会：过多少文旅城投，死在这条路上</span>
+        <span class="font-bold text-slate-700 w-10 text-right">22</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-21</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">保租房定价：租金怎么定才不踩红线？一套算法模型</span>
+        <span class="font-bold text-slate-700 w-10 text-right">17</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-20</span>
+        <span class="text-xs font-bold" style="color:#ec4899">委托运营</span>
+        <span class="flex-1 text-slate-800 truncate">委托运营3年后，租户续约率从40%提到78%：我做对了什么？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1359</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-19</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">产业园同质化：100个园区99个长得一样，凭什么选你？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">322</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-19</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">某地级市城投"委托运营"3年后：500万教训换来的复盘</span>
+        <span class="font-bold text-slate-700 w-10 text-right">52</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-18</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">园区轻资产运营：如何让入驻企业"留下来、多消费"？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">982</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-17</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">某城投园区从"烂尾"到"满租"，三年复盘</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1090</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-16</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">某地级市城投：如何用"委托运营"撬动民营资本</span>
+        <span class="font-bold text-slate-700 w-10 text-right">26</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-15</span>
+        <span class="text-xs font-bold" style="color:#ec4899">委托运营</span>
+        <span class="flex-1 text-slate-800 truncate">委托运营合同怎么签：三个条款不写进去，后面全是坑</span>
+        <span class="font-bold text-slate-700 w-10 text-right">1325</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-14</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">跟政府谈了100次：我发现有1条规矩，破了就全盘皆输</span>
+        <span class="font-bold text-slate-700 w-10 text-right">7</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-13</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">3.6亿平米烂尾土地，城投最后的底牌快没了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">2</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-12</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">80万亿资产睡在账上：城投守着金矿，却挣扎在温饱问题里</span>
+        <span class="font-bold text-slate-700 w-10 text-right">9</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-11</span>
+        <span class="text-xs font-bold" style="color:#8b5cf6">REITs与新资产</span>
+        <span class="flex-1 text-slate-800 truncate">REITs/ABS/委托运营：三条路选错一条，白干十年</span>
+        <span class="font-bold text-slate-700 w-10 text-right">13</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-10</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">国企利润上交中央：城投又得多掏多少钱？算完惊了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">5</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-06</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">长沙保障房改造：领导算完账当场沉默了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">186</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-05</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">土储专项债重启：有人已经拿到钱了，你还在等什么？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">6</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-05-02</span>
+        <span class="text-xs font-bold" style="color:#3b82f6">产业园运营</span>
+        <span class="flex-1 text-slate-800 truncate">为什么你的园区招了三年还招不满</span>
+        <span class="font-bold text-slate-700 w-10 text-right">6</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-30</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">三资盘活：湖北安徽模式，对其他城投有什么启发</span>
+        <span class="font-bold text-slate-700 w-10 text-right">9</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-29</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">政府资产盘活的真相：不是没钱，是没人敢担事</span>
+        <span class="font-bold text-slate-700 w-10 text-right">3</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-28</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投轻资产运营，你可能连第一步就走错了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">14</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-27</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">化债后半场的城投融资：哪些路通了，哪些路堵了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">2</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-26</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">城投年报里的"增收不增利"，到底什么意思</span>
+        <span class="font-bold text-slate-700 w-10 text-right">6</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-25</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">政府资产运维的钱，都花在哪里了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">4</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-24</span>
+        <span class="text-xs font-bold" style="color:#f59e0b">城市更新</span>
+        <span class="flex-1 text-slate-800 truncate">REITs扩围：城市更新和商业楼宇，这次真的能上市了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">9</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-23</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">化债进入"主动化债"时代：各地的债务高风险地区，现在都怎么样了</span>
+        <span class="font-bold text-slate-700 w-10 text-right">7</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-04-13</span>
+        <span class="text-xs font-bold" style="color:#ef4444">城投转型</span>
+        <span class="flex-1 text-slate-800 truncate">2026年政府资产盘活：为什么"轻资产模式"才是城投转型的救命稻草？</span>
+        <span class="font-bold text-slate-700 w-10 text-right">6</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-02-28</span>
+        <span class="text-xs font-bold" style="color:#10b981">保租房</span>
+        <span class="flex-1 text-slate-800 truncate">【内部整理】保租房投资决策“秘籍”：2大模式优劣分析+可套用测算模型，直接抄作业！</span>
+        <span class="font-bold text-slate-700 w-10 text-right">14</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-02-20</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">轻骑逐火，盘活生金｜「轻资运营局」2026新年寄语 &amp; 年度内容规划</span>
+        <span class="font-bold text-slate-700 w-10 text-right">6</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-02-16</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">🧨 岁序更新，金马迎春</span>
+        <span class="font-bold text-slate-700 w-10 text-right">5</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-02-05</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">上海的“老破小”，最终会被谁“买断”？答案将影响你未来10年的财富！</span>
+        <span class="font-bold text-slate-700 w-10 text-right">8</span>
+      </div>
+      <div class="flex items-center gap-2 p-1.5 hover:bg-slate-50 rounded text-sm">
+        <span class="text-xs bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">2026</span>
+        <span class="text-xs text-slate-500 w-20 flex-shrink-0">2026-01-16</span>
+        <span class="text-xs font-bold" style="color:#94a3b8">其他</span>
+        <span class="flex-1 text-slate-800 truncate">别再叫“二房东”了！从“收租”到“运营”，不动产的下一个十年，将彻底颠覆你的认知！</span>
+        <span class="font-bold text-slate-700 w-10 text-right">7</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TAB 4: 流量来源 -->
+<div id="tab-traffic" class="tab-content">
+
+
+  <!-- 年度统计 -->
+  <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-2xl shadow-md p-5 mb-6">
+    <h3 class="text-lg font-black mb-3">📊 截止目前本年度流量来源统计（2026年）</h3>
+    <div class="text-sm opacity-90 mb-3">总阅读 30,706（含渠道交叉去重前的总和）</div>
+    <div class="space-y-2">
+      <div class="bg-white/20 rounded-lg p-2.5">
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-bold">推荐</span>
+          <span class="font-black">25,199 · 82.1%</span>
+        </div>
+        <div class="bg-white/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-white h-full" style="width:100%"></div>
+        </div>
+      </div>
+      <div class="bg-white/20 rounded-lg p-2.5">
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-bold">聊天会话</span>
+          <span class="font-black">1,792 · 5.8%</span>
+        </div>
+        <div class="bg-white/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-white h-full" style="width:7%"></div>
+        </div>
+      </div>
+      <div class="bg-white/20 rounded-lg p-2.5">
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-bold">公众号消息</span>
+          <span class="font-black">1,510 · 4.9%</span>
+        </div>
+        <div class="bg-white/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-white h-full" style="width:6%"></div>
+        </div>
+      </div>
+      <div class="bg-white/20 rounded-lg p-2.5">
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-bold">朋友圈</span>
+          <span class="font-black">992 · 3.2%</span>
+        </div>
+        <div class="bg-white/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-white h-full" style="width:4%"></div>
+        </div>
+      </div>
+      <div class="bg-white/20 rounded-lg p-2.5">
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-bold">公众号主页</span>
+          <span class="font-black">622 · 2.0%</span>
+        </div>
+        <div class="bg-white/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-white h-full" style="width:2%"></div>
+        </div>
+      </div>
+      <div class="bg-white/20 rounded-lg p-2.5">
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-bold">其他</span>
+          <span class="font-black">294 · 1.0%</span>
+        </div>
+        <div class="bg-white/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-white h-full" style="width:1%"></div>
+        </div>
+      </div>
+      <div class="bg-white/20 rounded-lg p-2.5">
+        <div class="flex items-center justify-between text-sm mb-1">
+          <span class="font-bold">搜一搜</span>
+          <span class="font-black">297 · 1.0%</span>
+        </div>
+        <div class="bg-white/30 rounded-full h-2 overflow-hidden">
+          <div class="bg-white h-full" style="width:1%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 月度细分 -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-01</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总6</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:50.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">3</span>
+          <span class="w-10 text-right text-slate-500">50.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:33.3%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">2</span>
+          <span class="w-10 text-right text-slate-500">33.3%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:16.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">1</span>
+          <span class="w-10 text-right text-slate-500">16.7%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-02</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总36</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:38.9%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">14</span>
+          <span class="w-10 text-right text-slate-500">38.9%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:30.6%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">11</span>
+          <span class="w-10 text-right text-slate-500">30.6%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:16.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">6</span>
+          <span class="w-10 text-right text-slate-500">16.7%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:11.1%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">4</span>
+          <span class="w-10 text-right text-slate-500">11.1%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">聊天会话</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:2.8%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">1</span>
+          <span class="w-10 text-right text-slate-500">2.8%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-04</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总61</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:29.5%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">18</span>
+          <span class="w-10 text-right text-slate-500">29.5%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">聊天会话</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:19.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">12</span>
+          <span class="w-10 text-right text-slate-500">19.7%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:18.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">11</span>
+          <span class="w-10 text-right text-slate-500">18.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:13.1%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">8</span>
+          <span class="w-10 text-right text-slate-500">13.1%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:9.8%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">6</span>
+          <span class="w-10 text-right text-slate-500">9.8%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">推荐</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:9.8%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">6</span>
+          <span class="w-10 text-right text-slate-500">9.8%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-05</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总8,464</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">推荐</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:85.2%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">7213</span>
+          <span class="w-10 text-right text-slate-500">85.2%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">聊天会话</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:6.2%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">526</span>
+          <span class="w-10 text-right text-slate-500">6.2%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">朋友圈</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:3.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">315</span>
+          <span class="w-10 text-right text-slate-500">3.7%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:2.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">170</span>
+          <span class="w-10 text-right text-slate-500">2.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:1.3%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">108</span>
+          <span class="w-10 text-right text-slate-500">1.3%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:1.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">83</span>
+          <span class="w-10 text-right text-slate-500">1.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:0.6%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">49</span>
+          <span class="w-10 text-right text-slate-500">0.6%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-06</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总699</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:78.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">545</span>
+          <span class="w-10 text-right text-slate-500">78.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">朋友圈</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:11.9%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">83</span>
+          <span class="w-10 text-right text-slate-500">11.9%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:5.9%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">41</span>
+          <span class="w-10 text-right text-slate-500">5.9%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:4.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">28</span>
+          <span class="w-10 text-right text-slate-500">4.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:0.3%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">2</span>
+          <span class="w-10 text-right text-slate-500">0.3%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-07</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总450</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">聊天会话</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:42.9%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">193</span>
+          <span class="w-10 text-right text-slate-500">42.9%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:42.4%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">191</span>
+          <span class="w-10 text-right text-slate-500">42.4%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:8.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">36</span>
+          <span class="w-10 text-right text-slate-500">8.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:6.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">27</span>
+          <span class="w-10 text-right text-slate-500">6.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:0.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">3</span>
+          <span class="w-10 text-right text-slate-500">0.7%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-08</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总76</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:82.9%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">63</span>
+          <span class="w-10 text-right text-slate-500">82.9%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:15.8%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">12</span>
+          <span class="w-10 text-right text-slate-500">15.8%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:1.3%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">1</span>
+          <span class="w-10 text-right text-slate-500">1.3%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-09</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总356</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">推荐</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:80.3%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">286</span>
+          <span class="w-10 text-right text-slate-500">80.3%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:6.5%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">23</span>
+          <span class="w-10 text-right text-slate-500">6.5%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:5.6%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">20</span>
+          <span class="w-10 text-right text-slate-500">5.6%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">聊天会话</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:3.1%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">11</span>
+          <span class="w-10 text-right text-slate-500">3.1%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">朋友圈</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:2.8%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">10</span>
+          <span class="w-10 text-right text-slate-500">2.8%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:1.1%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">4</span>
+          <span class="w-10 text-right text-slate-500">1.1%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:0.6%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">2</span>
+          <span class="w-10 text-right text-slate-500">0.6%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-10</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总14,593</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">推荐</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:86.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">12654</span>
+          <span class="w-10 text-right text-slate-500">86.7%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">聊天会话</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:5.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">827</span>
+          <span class="w-10 text-right text-slate-500">5.7%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">朋友圈</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:3.2%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">465</span>
+          <span class="w-10 text-right text-slate-500">3.2%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:2.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">286</span>
+          <span class="w-10 text-right text-slate-500">2.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:1.1%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">164</span>
+          <span class="w-10 text-right text-slate-500">1.1%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:0.9%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">127</span>
+          <span class="w-10 text-right text-slate-500">0.9%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:0.5%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">70</span>
+          <span class="w-10 text-right text-slate-500">0.5%</span>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-2">
+        <h4 class="font-black text-slate-800">2026-11</h4>
+        <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">总5,909</span>
+      </div>
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">推荐</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:84.5%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">5040</span>
+          <span class="w-10 text-right text-slate-500">84.5%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号消息</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:4.6%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">275</span>
+          <span class="w-10 text-right text-slate-500">4.6%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">聊天会话</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:3.7%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">222</span>
+          <span class="w-10 text-right text-slate-500">3.7%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">公众号主页</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:2.8%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">167</span>
+          <span class="w-10 text-right text-slate-500">2.8%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">朋友圈</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:2.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">119</span>
+          <span class="w-10 text-right text-slate-500">2.0%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">搜一搜</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:1.4%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">81</span>
+          <span class="w-10 text-right text-slate-500">1.4%</span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="w-20 text-slate-600">其他</span>
+          <div class="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+            <div class="bg-blue-500 h-full" style="width:1.0%"></div>
+          </div>
+          <span class="w-12 text-right font-bold text-slate-700">61</span>
+          <span class="w-10 text-right text-slate-500">1.0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 流量诊断 -->
+  <div class="bg-red-50 border-l-4 border-red-500 rounded-r-2xl p-5 mt-6">
+    <h3 class="font-black text-red-700 mb-2">🚨 流量来源诊断</h3>
+    <ul class="space-y-1 text-sm text-slate-700">
+      <li>• 5月爆款期：“推荐”渠道占比超70%，单篇推荐可达1000+</li>
+      <li>• 6-7月限流期：推荐渠道基本归零，公众号消息占比85%+，完全依赖私域</li>
+      <li>• 10月反转后延续：推荐渠道占比 82.1%，平台重新认定为优质原创（渠道明细已更新到11月16日）</li>
+      <li>• 11月来源结构：11月1-16日渠道阅读合计 5,909，推荐仍是绝对主力（本月 84.5%），公众号消息掉到个位数</li>
+      <li>• 搜一搜偏低：全年不到1%，长尾复利渠道尚未激活，标题还得再前置核心关键词</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- TAB 5: 话题地图 -->
+<div id="tab-topic" class="tab-content">
+
+
+  <!-- 年度统计 -->
+  <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-2xl shadow-md p-5 mb-6">
+    <h3 class="text-lg font-black mb-3">🗺️ 截止目前本年度话题地图（2026年）</h3>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-white/20 rounded-xl p-3">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-3 h-3 rounded-full" style="background:#94a3b8"></span>
+          <span class="font-bold text-sm">其他</span>
+        </div>
+        <div class="text-2xl font-black">22<span class="text-sm opacity-90 ml-1">篇</span></div>
+        <div class="text-xs opacity-90 mt-1">阅读8,636</div>
+      </div>
+      <div class="bg-white/20 rounded-xl p-3">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-3 h-3 rounded-full" style="background:#10b981"></span>
+          <span class="font-bold text-sm">保租房</span>
+        </div>
+        <div class="text-2xl font-black">13<span class="text-sm opacity-90 ml-1">篇</span></div>
+        <div class="text-xs opacity-90 mt-1">阅读7,441</div>
+      </div>
+      <div class="bg-white/20 rounded-xl p-3">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-3 h-3 rounded-full" style="background:#ef4444"></span>
+          <span class="font-bold text-sm">城投转型</span>
+        </div>
+        <div class="text-2xl font-black">49<span class="text-sm opacity-90 ml-1">篇</span></div>
+        <div class="text-xs opacity-90 mt-1">阅读5,781</div>
+      </div>
+      <div class="bg-white/20 rounded-xl p-3">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-3 h-3 rounded-full" style="background:#f59e0b"></span>
+          <span class="font-bold text-sm">城市更新</span>
+        </div>
+        <div class="text-2xl font-black">9<span class="text-sm opacity-90 ml-1">篇</span></div>
+        <div class="text-xs opacity-90 mt-1">阅读4,645</div>
+      </div>
+      <div class="bg-white/20 rounded-xl p-3">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-3 h-3 rounded-full" style="background:#ec4899"></span>
+          <span class="font-bold text-sm">委托运营</span>
+        </div>
+        <div class="text-2xl font-black">4<span class="text-sm opacity-90 ml-1">篇</span></div>
+        <div class="text-xs opacity-90 mt-1">阅读2,807</div>
+      </div>
+      <div class="bg-white/20 rounded-xl p-3">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-3 h-3 rounded-full" style="background:#3b82f6"></span>
+          <span class="font-bold text-sm">产业园运营</span>
+        </div>
+        <div class="text-2xl font-black">11<span class="text-sm opacity-90 ml-1">篇</span></div>
+        <div class="text-xs opacity-90 mt-1">阅读2,131</div>
+      </div>
+      <div class="bg-white/20 rounded-xl p-3">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-3 h-3 rounded-full" style="background:#8b5cf6"></span>
+          <span class="font-bold text-sm">REITs与新资产</span>
+        </div>
+        <div class="text-2xl font-black">6<span class="text-sm opacity-90 ml-1">篇</span></div>
+        <div class="text-xs opacity-90 mt-1">阅读1,488</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 月度细分 -->
+  <h3 class="text-lg font-black text-slate-800 mb-3">📅 月度话题细分</h3>
+  <div class="space-y-4">
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-01</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">1篇 · 阅读7</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">1篇 · 7阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-02</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">4篇 · 阅读33</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">3篇 · 19阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#10b981;background:#10b98115">
+          <div class="text-xs font-bold" style="color:#10b981">● 保租房</div>
+          <div class="text-base font-black text-slate-800">1篇 · 14阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-04</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">9篇 · 阅读60</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ef4444;background:#ef444415">
+          <div class="text-xs font-bold" style="color:#ef4444">● 城投转型</div>
+          <div class="text-base font-black text-slate-800">6篇 · 44阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">2篇 · 7阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#f59e0b;background:#f59e0b15">
+          <div class="text-xs font-bold" style="color:#f59e0b">● 城市更新</div>
+          <div class="text-base font-black text-slate-800">1篇 · 9阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-05</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">24篇 · 阅读11,335</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ef4444;background:#ef444415">
+          <div class="text-xs font-bold" style="color:#ef4444">● 城投转型</div>
+          <div class="text-base font-black text-slate-800">12篇 · 4,501阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">4篇 · 1,353阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#3b82f6;background:#3b82f615">
+          <div class="text-xs font-bold" style="color:#3b82f6">● 产业园运营</div>
+          <div class="text-base font-black text-slate-800">3篇 · 1,310阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ec4899;background:#ec489915">
+          <div class="text-xs font-bold" style="color:#ec4899">● 委托运营</div>
+          <div class="text-base font-black text-slate-800">2篇 · 2,684阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#8b5cf6;background:#8b5cf615">
+          <div class="text-xs font-bold" style="color:#8b5cf6">● REITs与新资产</div>
+          <div class="text-base font-black text-slate-800">1篇 · 13阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#10b981;background:#10b98115">
+          <div class="text-xs font-bold" style="color:#10b981">● 保租房</div>
+          <div class="text-base font-black text-slate-800">1篇 · 17阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#f59e0b;background:#f59e0b15">
+          <div class="text-xs font-bold" style="color:#f59e0b">● 城市更新</div>
+          <div class="text-base font-black text-slate-800">1篇 · 1,457阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-06</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">23篇 · 阅读804</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ef4444;background:#ef444415">
+          <div class="text-xs font-bold" style="color:#ef4444">● 城投转型</div>
+          <div class="text-base font-black text-slate-800">16篇 · 580阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">4篇 · 140阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ec4899;background:#ec489915">
+          <div class="text-xs font-bold" style="color:#ec4899">● 委托运营</div>
+          <div class="text-base font-black text-slate-800">1篇 · 36阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#3b82f6;background:#3b82f615">
+          <div class="text-xs font-bold" style="color:#3b82f6">● 产业园运营</div>
+          <div class="text-base font-black text-slate-800">1篇 · 25阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#10b981;background:#10b98115">
+          <div class="text-xs font-bold" style="color:#10b981">● 保租房</div>
+          <div class="text-base font-black text-slate-800">1篇 · 23阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-07</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">19篇 · 阅读520</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ef4444;background:#ef444415">
+          <div class="text-xs font-bold" style="color:#ef4444">● 城投转型</div>
+          <div class="text-base font-black text-slate-800">10篇 · 199阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#3b82f6;background:#3b82f615">
+          <div class="text-xs font-bold" style="color:#3b82f6">● 产业园运营</div>
+          <div class="text-base font-black text-slate-800">3篇 · 61阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#10b981;background:#10b98115">
+          <div class="text-xs font-bold" style="color:#10b981">● 保租房</div>
+          <div class="text-base font-black text-slate-800">2篇 · 206阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#f59e0b;background:#f59e0b15">
+          <div class="text-xs font-bold" style="color:#f59e0b">● 城市更新</div>
+          <div class="text-base font-black text-slate-800">2篇 · 34阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">1篇 · 17阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#8b5cf6;background:#8b5cf615">
+          <div class="text-xs font-bold" style="color:#8b5cf6">● REITs与新资产</div>
+          <div class="text-base font-black text-slate-800">1篇 · 3阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-08</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">3篇 · 阅读63</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">2篇 · 44阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#3b82f6;background:#3b82f615">
+          <div class="text-xs font-bold" style="color:#3b82f6">● 产业园运营</div>
+          <div class="text-base font-black text-slate-800">1篇 · 19阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-09</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">6篇 · 阅读637</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ef4444;background:#ef444415">
+          <div class="text-xs font-bold" style="color:#ef4444">● 城投转型</div>
+          <div class="text-base font-black text-slate-800">4篇 · 437阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#f59e0b;background:#f59e0b15">
+          <div class="text-xs font-bold" style="color:#f59e0b">● 城市更新</div>
+          <div class="text-base font-black text-slate-800">1篇 · 194阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">1篇 · 6阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-10</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">15篇 · 阅读14,670</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#10b981;background:#10b98115">
+          <div class="text-xs font-bold" style="color:#10b981">● 保租房</div>
+          <div class="text-base font-black text-slate-800">7篇 · 6,889阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#94a3b8;background:#94a3b815">
+          <div class="text-xs font-bold" style="color:#94a3b8">● 其他</div>
+          <div class="text-base font-black text-slate-800">4篇 · 7,043阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#3b82f6;background:#3b82f615">
+          <div class="text-xs font-bold" style="color:#3b82f6">● 产业园运营</div>
+          <div class="text-base font-black text-slate-800">2篇 · 631阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ef4444;background:#ef444415">
+          <div class="text-xs font-bold" style="color:#ef4444">● 城投转型</div>
+          <div class="text-base font-black text-slate-800">1篇 · 20阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#ec4899;background:#ec489915">
+          <div class="text-xs font-bold" style="color:#ec4899">● 委托运营</div>
+          <div class="text-base font-black text-slate-800">1篇 · 87阅读</div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-2xl shadow-md p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-slate-800">2026-11</h4>
+        <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded font-bold">10篇 · 阅读4,800</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#f59e0b;background:#f59e0b15">
+          <div class="text-xs font-bold" style="color:#f59e0b">● 城市更新</div>
+          <div class="text-base font-black text-slate-800">4篇 · 2,951阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#8b5cf6;background:#8b5cf615">
+          <div class="text-xs font-bold" style="color:#8b5cf6">● REITs与新资产</div>
+          <div class="text-base font-black text-slate-800">4篇 · 1,472阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#10b981;background:#10b98115">
+          <div class="text-xs font-bold" style="color:#10b981">● 保租房</div>
+          <div class="text-base font-black text-slate-800">1篇 · 292阅读</div>
+        </div>
+        <div class="border-2 rounded-xl px-3 py-2" style="border-color:#3b82f6;background:#3b82f615">
+          <div class="text-xs font-bold" style="color:#3b82f6">● 产业园运营</div>
+          <div class="text-base font-black text-slate-800">1篇 · 85阅读</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 话题诊断 -->
+  <div class="bg-blue-50 border-l-4 border-blue-500 rounded-r-2xl p-5 mt-6">
+    <h3 class="font-black text-blue-700 mb-2">💡 话题分布诊断</h3>
+    <ul class="space-y-1 text-sm text-slate-700">
+      <li>• 城投转型仍是绝对主力话题，2026年贡献近一半爆款</li>
+      <li>• 产业园运营5月爆发，11月靠绿城代建新拓降32%续上一笔，85阅读还在长尾</li>
+      <li>• 11月城市更新四连发（老旧小区自主更新/办公楼拍卖/新增住宅新规/回款新规），合计2,951阅读，占本月61.5%</li>
+      <li>• REITs赛道11月4篇（可供分配金额/华住安住/招商蛇口三季报/机构间REITs），合计1,472阅读，赛道在升温</li>
+      <li>• 保租房本月只有1篇（成都租赁新规292阅读），占比继续偏低</li>
+      <li>• 委托运营多篇进入TOP10，是高ROI话题</li>
+    </ul>
+  </div>
+
+</div>
+
+    <!-- FOOTER -->
+    <div class="mt-8 text-center text-xs text-slate-400 pb-4">
+      数据来源：微信公众号后台 · 统计口径：2026.01.01 ~ 2026.11.16 · 渠道明细截至11月16日 · 数据每周五同步更新</div>
+
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 月度阅读趋势图
+    const ctx = document.getElementById('chartMonthlyTrend');
+    if (ctx) {
+      new Chart(ctx, {
+        type: 'bar',
+        data: {"labels": ["2026-01", "2026-02", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"], "datasets": [{"label": "总阅读", "data": [7, 33, 60, 11335, 804, 520, 63, 637, 14670, 4800], "backgroundColor": "rgba(79, 70, 229, 0.7)", "borderColor": "rgba(79, 70, 229, 1)", "borderWidth": 2, "borderRadius": 8, "yAxisID": "y"}, {"label": "篇均", "data": [7.0, 8.2, 6.7, 472.3, 35.0, 27.4, 21.0, 106.2, 978.0, 480.0], "type": "line", "borderColor": "rgba(239, 68, 68, 1)", "backgroundColor": "rgba(239, 68, 68, 0.2)", "borderWidth": 3, "tension": 0.3, "yAxisID": "y1"}]},
+        options: {
+          responsive: true,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 12, weight: 'bold' } } }
+          },
+          scales: {
+            y: { type: 'linear', position: 'left', beginAtZero: true, title: { display: true, text: '总阅读' } },
+            y1: { type: 'linear', position: 'right', beginAtZero: true, title: { display: true, text: '篇均' }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
